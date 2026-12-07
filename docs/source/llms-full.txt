@@ -1,0 +1,10 @@
+# sphinx-rustdoc-postprocess — Full Technical Overview
+
+- Documentation: https://haozeke.github.io/sphinx-rustdoc-postprocess/
+- Repository: https://github.com/HaoZeke/sphinx-rustdoc-postprocess
+
+## Summary
+
+Sphinx extension for post-processing sphinxcontrib-rust generated API pages.
+
+See the documentation site (https://haozeke.github.io/sphinx-rustdoc-postprocess/) and repository (https://github.com/HaoZeke/sphinx-rustdoc-postprocess) for installation, API reference, and usage examples.

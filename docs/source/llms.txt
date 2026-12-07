@@ -1,0 +1,10 @@
+# sphinx-rustdoc-postprocess
+
+> Sphinx extension for post-processing sphinxcontrib-rust generated API pages.
+
+## Key Links
+
+- Documentation: https://haozeke.github.io/sphinx-rustdoc-postprocess/
+- Repository: https://github.com/HaoZeke/sphinx-rustdoc-postprocess
+- Full technical overview: https://haozeke.github.io/sphinx-rustdoc-postprocess/llms-full.txt
+- Sitemap: https://haozeke.github.io/sphinx-rustdoc-postprocess/sitemap.xml

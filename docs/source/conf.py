@@ -28,3 +28,13 @@ html_theme_options = {
         },
     ],
 }
+
+# -- Discoverability and SEO -------------------------------------------------
+html_baseurl = "https://haozeke.github.io/sphinx-rustdoc-postprocess/"
+sitemap_url_scheme = "{link}"
+try:
+    import sphinx_sitemap  # noqa: F401
+    extensions.append("sphinx_sitemap")
+except ImportError:
+    pass
+html_extra_path = ["robots.txt", "llms.txt", "llms-full.txt"]
