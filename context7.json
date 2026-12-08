@@ -1,0 +1,25 @@
+{
+  "projectTitle": "sphinx-rustdoc-postprocess",
+  "description": "Sphinx extension and post-processor for integrating rustdoc HTML output cleanly into Sphinx documentation sites.",
+  "folders": [
+    "docs",
+    "src",
+    "examples"
+  ],
+  "excludeFolders": [
+    ".git",
+    ".pixi",
+    "build",
+    "dist",
+    "tests",
+    "__pycache__"
+  ],
+  "excludeFiles": [
+    "pixi.lock",
+    "uv.lock"
+  ],
+  "rules": [
+    "Configure the extension via standard Sphinx conf.py options documented in docs/.",
+    "Preserve rustdoc cross-reference links and canonical base URLs during post-processing."
+  ]
+}
