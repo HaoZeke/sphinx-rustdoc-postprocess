@@ -36,6 +36,7 @@ html_baseurl = "https://haozeke.github.io/sphinx-rustdoc-postprocess/"
 sitemap_url_scheme = "{link}"
 try:
     import sphinx_sitemap  # noqa: F401
+
     extensions.append("sphinx_sitemap")
 except ImportError:
     pass
