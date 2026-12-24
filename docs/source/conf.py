@@ -19,6 +19,7 @@ intersphinx_mapping = {
 
 templates_path = ["_templates"]
 
+html_static_path = ["_static"]
 html_theme = "shibuya"
 html_theme_options = {
     "github_url": "https://github.com/HaoZeke/sphinx-rustdoc-postprocess",
