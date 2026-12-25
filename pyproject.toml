@@ -44,7 +44,6 @@ version-file = "src/sphinx_rustdoc_postprocess/_version.py"
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-cov", "pytest-randomly", "ruff>=0.9"]
-docs = ["sphinx>=8", "sphinx-autoapi>=3", "shibuya"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -56,6 +55,10 @@ exclude = ["src/sphinx_rustdoc_postprocess/_version.py"]
 select = ["E", "F", "I", "W"]
 
 [tool.towncrier]
-package = "sphinx_rustdoc_postprocess"
+name = "sphinx-rustdoc-postprocess"
 filename = "CHANGELOG.md"
 directory = "news"
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## [{version}](https://github.com/HaoZeke/sphinx-rustdoc-postprocess/releases/tag/v{version}) - {project_date}"
+issue_format = "[#{issue}](https://github.com/HaoZeke/sphinx-rustdoc-postprocess/issues/{issue})"
+underlines = ["", "", ""]
