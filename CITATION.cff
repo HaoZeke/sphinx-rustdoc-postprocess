@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "sphinx-rustdoc-postprocess"
+message: If you use this software, please cite it with the metadata from this file.
+type: software
+abstract: "Helper for including Rust sources into Sphinx docs."
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+repository-code: "https://github.com/HaoZeke/sphinx-rustdoc-postprocess"
+url: "https://haozeke.github.io/sphinx-rustdoc-postprocess/"
+license: MIT
+version: "0.1.2"
+date-released: "2026-12-19"
