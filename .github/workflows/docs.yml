@@ -1,65 +1,19 @@
-name: Build and Deploy Documentation
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
+name: docs
 
 on:
   push:
-    branches: [main]
-    tags: ["*"]
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build_docs:
-    name: Build documentation
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-
-      - uses: prefix-dev/setup-pixi@14c8aabd75893f83f4ab30c03e7cf853c8208961 # v0.8.10
-        with:
-          cache: true
-          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-          environments: >-
-            docs
-
-      - name: Install Python dependencies
-        run: pixi run sync
-
-      - name: Build docs
-        run: pixi run -e docs docbld
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: documentation
-          path: docs/build/html
-
-      - name: Upload pages artifact
-        if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: docs/build/html
-
-  deploy:
-    if: github.event_name == 'push'
-    needs: build_docs
-    runs-on: ubuntu-latest
+  docs:
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+    uses: stackhands/.github/.github/workflows/docs-pages.yml@5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d # main
