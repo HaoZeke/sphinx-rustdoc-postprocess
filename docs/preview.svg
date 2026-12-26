@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">sphinx-rustdoc-postprocess</title>
+  <desc id="desc">Render Markdown tables, links and code blocks from Rust doc comments as reStructuredText in Sphinx using sphinx-rustdoc-postprocess.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#eeae9e"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#eeae9e" font-size="22" font-weight="bold" letter-spacing="4">DOCUMENTATION</text>
+    <text x="56" y="233" font-weight="bold" font-size="68" letter-spacing="-3">sphinx-rustdoc-</text>
+    <text x="56" y="315" font-weight="bold" font-size="68" letter-spacing="-3">postprocess</text>
+    <text x="61" y="407" font-size="35">Render Rust comments</text>
+    <text x="61" y="455" font-size="35">in Sphinx.</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#eeae9e">haozeke.github.io/sphinx-rustdoc-postprocess</text>
+  </g>
+  <g transform="translate(780 140)">
+    <rect x="3" y="0" width="344" height="350" fill="#faf7ed"/>
+    <rect x="34" y="31" width="189" height="18" fill="#132137"/>
+    <rect x="34" y="78" width="277" height="8" fill="#132137"/>
+    <rect x="34" y="101" width="192" height="8" fill="#132137"/>
+    <rect x="34" y="124" width="243" height="8" fill="#132137"/>
+    <rect x="34" y="172" width="280" height="90" fill="#132137"/>
+    <rect x="51" y="190" width="87" height="8" fill="#eeae9e"/>
+    <rect x="86" y="211" width="180" height="8" fill="#eeae9e"/>
+    <rect x="51" y="232" width="56" height="8" fill="#eeae9e"/>
+    <rect x="34" y="296" width="134" height="10" fill="#132137"/>
+  </g>
+</svg>
