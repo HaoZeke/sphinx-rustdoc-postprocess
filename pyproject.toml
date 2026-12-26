@@ -44,7 +44,7 @@ version-file = "src/sphinx_rustdoc_postprocess/_version.py"
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-cov", "pytest-randomly", "ruff>=0.9"]
-docs = ["sphinx>=8", "sphinx-autoapi>=3", "shibuya"]
+docs = ["sphinx>=8", "sphinx-autoapi>=3", "shibuya", "sphinx-sitemap>=2.5"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
