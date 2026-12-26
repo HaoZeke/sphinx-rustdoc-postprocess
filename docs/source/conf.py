@@ -6,6 +6,7 @@ copyright = '2025, <a href="https://rgoswami.me">Rohit Goswami</a>'
 
 extensions = [
     "autoapi.extension",
+    "sphinx_sitemap",
     "sphinx.ext.intersphinx",
 ]
 
@@ -35,10 +36,27 @@ html_theme_options = {
 # -- Discoverability and SEO -------------------------------------------------
 html_baseurl = "https://haozeke.github.io/sphinx-rustdoc-postprocess/"
 sitemap_url_scheme = "{link}"
-try:
-    import sphinx_sitemap  # noqa: F401
-
-    extensions.append("sphinx_sitemap")
-except ImportError:
-    pass
 html_extra_path = ["robots.txt", "llms.txt", "llms-full.txt"]
+
+
+def _page_metadata(app, pagename, templatename, context, doctree):
+    """Use a page summary or a named manual entry for reference pages."""
+    from docutils import nodes
+
+    meta = dict(context.get("meta") or {})
+    if not meta.get("image") and not meta.get("cover"):
+        meta["cover"] = html_baseurl + "_static/preview.png"
+    if not meta.get("description"):
+        summary = "Render Markdown tables, links and code blocks from Rust doc comments as reStructuredText in Sphinx using sphinx-rustdoc-postprocess."
+        if pagename != "index" and doctree is not None:
+            for node in doctree.findall(nodes.paragraph):
+                text = " ".join(node.astext().split())
+                if len(text) >= 45:
+                    summary = text if len(text) <= 170 else text[:167].rsplit(" ", 1)[0] + "..."
+                    break
+        meta["description"] = summary
+    context["meta"] = meta
+
+
+def setup(app):
+    app.connect("html-page-context", _page_metadata, priority=450)

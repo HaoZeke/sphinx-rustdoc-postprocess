@@ -2,6 +2,24 @@
 <script defer src="https://antics-api.turtletech.us/antics.js" data-token="c46e2c01780e4ed080d06a1ea3bd2158" data-errors="true"></script>
 <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
 <script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+{%- if pagename in ("genindex", "py-modindex", "search") %}
+  {% include "components/meta-opengraph.html" %}
+{%- endif %}
+<meta name="twitter:image" content="{{ (meta.cover or meta.image)|e }}">
+{% if pagename == "index" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "sphinx-rustdoc-postprocess",
+  "description": "Render Markdown tables, links and code blocks from Rust doc comments as reStructuredText in Sphinx using sphinx-rustdoc-postprocess.",
+  "url": "https://haozeke.github.io/sphinx-rustdoc-postprocess/",
+  "codeRepository": "https://github.com/HaoZeke/sphinx-rustdoc-postprocess",
+  "programmingLanguage": "Python",
+  "image": "https://haozeke.github.io/sphinx-rustdoc-postprocess/_static/preview.png"
+}
+</script>
+{% endif %}
 <style>
 .manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
 .manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
