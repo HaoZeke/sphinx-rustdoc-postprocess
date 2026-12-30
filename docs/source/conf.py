@@ -47,12 +47,19 @@ def _page_metadata(app, pagename, templatename, context, doctree):
     if not meta.get("image") and not meta.get("cover"):
         meta["cover"] = html_baseurl + "_static/preview.png"
     if not meta.get("description"):
-        summary = "Render Markdown tables, links and code blocks from Rust doc comments as reStructuredText in Sphinx using sphinx-rustdoc-postprocess."
+        summary = (
+            "Render Markdown tables, links and code blocks from Rust doc "
+            "comments as reStructuredText in Sphinx using "
+            "sphinx-rustdoc-postprocess."
+        )
         if pagename != "index" and doctree is not None:
             for node in doctree.findall(nodes.paragraph):
                 text = " ".join(node.astext().split())
                 if len(text) >= 45:
-                    summary = text if len(text) <= 170 else text[:167].rsplit(" ", 1)[0] + "..."
+                    if len(text) <= 170:
+                        summary = text
+                    else:
+                        summary = text[:167].rsplit(" ", 1)[0] + "..."
                     break
         meta["description"] = summary
     context["meta"] = meta
