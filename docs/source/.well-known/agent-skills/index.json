@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "sphinx-rustdoc-postprocess",
+      "type": "skill-md",
+      "description": "Sphinx extension documentation for post-processing Rust doc comment Markdown tables, links, and code blocks.",
+      "url": "https://haozeke.github.io/sphinx-rustdoc-postprocess/.well-known/agent-skills/sphinx-rustdoc-postprocess/SKILL.md",
+      "digest": "sha256:811c77b69e08a8e14289aad77242f3e77755994bc488a32c3199afb970b5fc2a"
+    }
+  ]
+}
